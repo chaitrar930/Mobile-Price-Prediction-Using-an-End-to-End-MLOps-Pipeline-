@@ -41,7 +41,8 @@ if __name__ == "__main__":
         "GradientBoosting": GradientBoostingRegressor(random_state=42),
         "XGBoost": XGBRegressor(random_state=42)
     }
-
+    
+    mlflow.set_tracking_uri("sqlite:///mlflow.db")
     mlflow.set_experiment("mobile_price_prediction")
 
     for name, model in models.items():
